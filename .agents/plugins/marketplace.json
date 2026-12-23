@@ -1,0 +1,20 @@
+{
+  "name": "backvera-local",
+  "interface": {
+    "displayName": "Backvera (local)"
+  },
+  "plugins": [
+    {
+      "name": "backvera",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

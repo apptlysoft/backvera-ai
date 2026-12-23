@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.backvera/backvera",
+  "title": "Backvera",
+  "description": "Check, back up and restore WordPress sites, and try changes on staging, with Backvera.",
+  "version": "0.3.0",
+  "websiteUrl": "https://backvera.com",
+  "repository": {
+    "url": "https://github.com/apptlysoft/backvera-ai",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/apptlysoft/backvera-ai/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.backvera.com/mcp"
+    }
+  ]
+}

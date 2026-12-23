@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "backvera": {
+      "type": "http",
+      "url": "https://mcp.backvera.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.backvera.com/oauth/authorize",
+            "tokenUrl": "https://api.backvera.com/oauth/token",
+            "registrationUrl": "https://api.backvera.com/oauth/register",
+            "resource": "https://mcp.backvera.com/mcp",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

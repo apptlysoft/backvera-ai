@@ -1,0 +1,15 @@
+{
+  "name": "backvera",
+  "description": "Backvera's plugin for AI agents: WordPress backups, restores and staging.",
+  "owner": {
+    "name": "Backvera",
+    "url": "https://backvera.com"
+  },
+  "plugins": [
+    {
+      "name": "backvera",
+      "source": "./",
+      "description": "Work with your Backvera account: check, back up and restore the WordPress sites kept in Backvera, and try changes on staging. The MCP server plus workflow skills."
+    }
+  ]
+}

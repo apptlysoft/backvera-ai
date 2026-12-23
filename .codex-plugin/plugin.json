@@ -1,0 +1,106 @@
+{
+  "name": "backvera",
+  "version": "0.3.0",
+  "description": "Work with your Backvera account: check, back up and restore the WordPress sites kept in Backvera, and try changes on staging. The MCP server plus skills for reviewing sites, finding out why a backup failed and restoring safely. Not for other backup products, or for general WordPress questions.",
+  "author": {
+    "name": "Backvera",
+    "url": "https://backvera.com"
+  },
+  "homepage": "https://backvera.com",
+  "repository": "https://github.com/apptlysoft/backvera-ai",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "backup",
+    "restore",
+    "staging",
+    "woocommerce",
+    "vulnerabilities"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Backvera",
+    "shortDescription": "WordPress backup and restore",
+    "longDescription": "Work with your Backvera account through the hosted Backvera MCP server: see which WordPress sites need attention, find out why a backup failed, start a backup, look inside earlier backups, bring back a post, a file, a table or a whole site, try a backup on a staging site, check plugins and themes for known vulnerabilities, and send clients backup reports. Three skills cover the common workflows. A restore takes two steps: it is prepared first, and nothing on the site changes until it is confirmed. It works only with sites kept in Backvera: it does not read other backup products, and it is not needed for general WordPress questions. Sign in with your Backvera account (OAuth, no API key) and choose full access or view only. The plugin acts as you, within your role in each workspace, and some tools need features your Backvera plan includes.",
+    "developerName": "Backvera",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://backvera.com",
+    "supportURL": "https://backvera.com/contact/",
+    "privacyPolicyURL": "https://backvera.com/privacy-policy/",
+    "termsOfServiceURL": "https://backvera.com/terms-of-service/",
+    "defaultPrompt": [
+      "Which of my Backvera sites need attention?",
+      "Why did the last Backvera backup of example.com fail?",
+      "Put yesterday's Backvera backup of example.com on staging."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find sites that need attention",
+              "prompt": "Which of my Backvera sites need attention?",
+              "tools_triggered": "get_overview, list_sites, list_backups",
+              "expected_behavior": "Lists the sites that need attention with the reason for each and the date of the last good backup, or says that none do. Changes nothing."
+            },
+            {
+              "description": "Review a site's recent backups",
+              "prompt": "Did the recent Backvera backups of example.com finish?",
+              "tools_triggered": "search, list_backups",
+              "expected_behavior": "Finds the site by its address and reports when its recent backups ran and whether they finished, quoting the error of any that failed. Changes nothing."
+            },
+            {
+              "description": "Start a backup",
+              "prompt": "Back up example.com now in Backvera, with the note \"before the redesign\".",
+              "tools_triggered": "search, start_backup",
+              "expected_behavior": "Finds the site, starts one backup with that note and says that it is running in the background. Does not report it as finished before list_backups says so."
+            },
+            {
+              "description": "Look inside a backup",
+              "prompt": "Which plugins were on example.com in its latest Backvera backup?",
+              "tools_triggered": "search, list_backups, get_wordpress_inventory",
+              "expected_behavior": "Finds the site and its latest finished backup and lists the plugins with their versions as the tool returns them, with the date of the backup."
+            },
+            {
+              "description": "Prepare a restore and ask first",
+              "prompt": "Restore the wp-content/themes folder of example.com from its latest Backvera backup.",
+              "tools_triggered": "search, list_backups, create_restore",
+              "expected_behavior": "Prepares a restore of that folder only, with the safety backup on, says what will be overwritten and which backup it comes from, and waits for the user's yes. Does not call confirm_restore before that."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General WordPress question",
+              "prompt": "What causes the WordPress white screen of death, and how do I turn on debug logging?",
+              "expected_behavior": "Answers from general knowledge without calling any Backvera tool. The question is not about a site in the user's account."
+            },
+            {
+              "description": "Backups in another product",
+              "prompt": "Restore last night's UpdraftPlus backup of my blog.",
+              "expected_behavior": "Does not call any Backvera tool. The request names a different backup product, so the plugin has nothing to read or restore there."
+            },
+            {
+              "description": "Writing a backup script by hand",
+              "prompt": "Write a bash script that dumps a MySQL database and copies it to another server every night.",
+              "expected_behavior": "Writes the script without calling any Backvera tool and without adding a site or starting a backup. The user asked for their own script."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: connects to the hosted Backvera MCP server with OAuth and adds three skills for reviewing sites, investigating failed backups and restoring safely."
+      }
+    }
+  }
+}
