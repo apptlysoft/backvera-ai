@@ -1,7 +1,7 @@
 {
   "name": "backvera",
-  "version": "0.3.0",
-  "description": "Work with your Backvera account: check, back up and restore the WordPress sites kept in Backvera, and try changes on staging. The MCP server plus skills for reviewing sites, finding out why a backup failed and restoring safely. Not for other backup products, or for general WordPress questions.",
+  "version": "0.3.1",
+  "description": "Work with your Backvera account: check, back up and restore the WordPress sites kept in Backvera, and try changes on staging. The MCP server plus skills for reviewing sites, finding out why a backup failed and restoring safely. With full access its tools can overwrite a site with a backup, delete sites and backups, email reports and invitations, and change who has access; the agent asks first. Not for other backup products, or for general WordPress questions.",
   "author": {
     "name": "Backvera",
     "url": "https://backvera.com"
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Backvera",
     "shortDescription": "WordPress backup and restore",
-    "longDescription": "Work with your Backvera account through the hosted Backvera MCP server: see which WordPress sites need attention, find out why a backup failed, start a backup, look inside earlier backups, bring back a post, a file, a table or a whole site, try a backup on a staging site, check plugins and themes for known vulnerabilities, and send clients backup reports. Three skills cover the common workflows. A restore takes two steps: it is prepared first, and nothing on the site changes until it is confirmed. It works only with sites kept in Backvera: it does not read other backup products, and it is not needed for general WordPress questions. Sign in with your Backvera account (OAuth, no API key) and choose full access or view only. The plugin acts as you, within your role in each workspace, and some tools need features your Backvera plan includes.",
+    "longDescription": "Work with your Backvera account through the hosted Backvera MCP server: see which WordPress sites need attention, find out why a backup failed, start a backup, look inside earlier backups, bring back a post, a file, a table or a whole site, try a backup on a staging site, check plugins and themes for known vulnerabilities, and send clients backup reports. Three skills cover the common workflows. A restore takes two steps: it is prepared first, and nothing on the site changes until it is confirmed. It works only with sites kept in Backvera: it does not read other backup products, and it is not needed for general WordPress questions. Sign in with your Backvera account (OAuth, no API key) and choose full access or view only. The plugin acts as you, within your role in each workspace, and some tools need features your Backvera plan includes. With full access the tools can overwrite a site with a backup, delete sites and their backups, email reports and invitations, and change who has access to a workspace. They take no payments and never ask for a login of another service.",
     "developerName": "Backvera",
     "category": "Developer Tools",
     "capabilities": [

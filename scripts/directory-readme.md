@@ -27,6 +27,18 @@ Add Backvera from Claude's plugin directory, then sign in to Backvera when Claud
 - During sign-in you choose full access or view only. To take access away, open Backvera, go to Settings, then API & apps, and choose Disconnect.
 - Some tools need features your Backvera plan includes, such as staging or known vulnerabilities.
 
+## What the tools can do in your name
+
+With full access, the server's tools can:
+
+- **Overwrite a website**: restore a backup over a live site or another site in your account, load a backup into staging, and push staging to the live site.
+- **Delete**: sites and projects together with all their backups (this cannot be undone), staging sites, remote copy destinations, notification channels and report schedules. Shortening how long backups are kept deletes the older ones.
+- **Send**: email invitations, backup reports by email to the addresses you give, test notifications, and copies of your backups to storage you connected in Backvera.
+- **Change access**: invite people to a workspace, change their role and remove them.
+- **Change settings**: add sites and projects, change backup schedules and pause backups, choose who is notified, start backups and downloads, make and extend staging sites, and move a subscription from one site to another.
+
+They cannot buy, change or cancel a plan, and they take no payments. They never ask for a password, key or token of another service: storage logins, server logins and chat webhooks are entered in the Backvera app only. With view only access, every tool that changes something is refused.
+
 ## What is sent and where
 
 Claude calls the Backvera MCP server with your sign-in. What it reads and changes there is the data of your Backvera account: sites, backups and what is in them, restores, staging sites, reports, notification settings, team members and the audit log. It acts as you, within the access you chose and your role in each workspace. Changes it makes are marked with its name in the audit log. The plugin sends nothing anywhere else.

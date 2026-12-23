@@ -106,6 +106,18 @@ That JSON goes in `.cursor/mcp.json` for Cursor. The steps for Claude, ChatGPT, 
 - **Permissions**: the agent acts as you, in every workspace you belong to, and can do no more than your role allows. Plan limits apply as they do in the app.
 - **Record**: changes an agent makes are marked with its name in the audit log.
 
+## What the tools can do in your name
+
+With full access, the server's tools can:
+
+- **Overwrite a website**: restore a backup over a live site or another site in your account, load a backup into staging, and push staging to the live site.
+- **Delete**: sites and projects together with all their backups (this cannot be undone), staging sites, remote copy destinations, notification channels and report schedules. Shortening how long backups are kept deletes the older ones.
+- **Send**: email invitations, backup reports by email to the addresses you give, test notifications, and copies of your backups to storage you connected in Backvera.
+- **Change access**: invite people to a workspace, change their role and remove them.
+- **Change settings**: add sites and projects, change backup schedules and pause backups, choose who is notified, start backups and downloads, make and extend staging sites, and move a subscription from one site to another.
+
+They cannot buy, change or cancel a plan, and they take no payments. They never ask for a password, key or token of another service: storage logins, server logins and chat webhooks are entered in the Backvera app only. With view only access, every tool that changes something is refused.
+
 ## Privacy
 
 The plugin contains no code that runs on your machine: it is configuration and Markdown. The MCP server passes your requests to the Backvera API with your own sign-in and stores none of the data. See the [privacy policy](https://backvera.com/privacy-policy/) and [terms](https://backvera.com/terms-of-service/).

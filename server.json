@@ -3,7 +3,7 @@
   "name": "com.backvera/backvera",
   "title": "Backvera",
   "description": "Check, back up and restore WordPress sites, and try changes on staging, with Backvera.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "websiteUrl": "https://backvera.com",
   "repository": {
     "url": "https://github.com/apptlysoft/backvera-ai",
